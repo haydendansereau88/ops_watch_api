@@ -32,7 +32,7 @@ const incidentSchema = new mongoose.Schema({
   visibility: { 
     type: String, 
     enum: Object.values(VISIBILITY), 
-    default: VISIBILITY.PUBLIC },
+    default: VISIBILITY.INTERNAL },
 
   department: { 
     type: String, 
@@ -65,6 +65,8 @@ const incidentSchema = new mongoose.Schema({
   detectedAt: { 
     type: Date, 
     required: true },
+
+  escalationLevel: { type: Number, default: 0 },
 
   resolvedAt: { type: Date },
 

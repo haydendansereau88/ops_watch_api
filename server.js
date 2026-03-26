@@ -4,6 +4,12 @@ import helmet from 'helmet';
 import morgan from 'morgan';
 import dotenv from 'dotenv';
 import { connectDB } from './src/config/db.js';
+import errorHandler from './src/middlewares/errorHandler.js';
+import notFound from './src/middlewares/notFound.js';
+import authRoute from './src/routes/auth.route.js';
+import incidentRoute from './src/routes/incident.route.js';
+
+
 
 dotenv.config();
 
@@ -14,10 +20,20 @@ app.use(helmet());
 app.use(morgan('dev'));
 app.use(express.json());
 
+
 const PORT = process.env.PORT || 3000;
+
+
+app.use('/api/v1/auth', authRoute);
+app.use('/api/v1/incidents', incidentRoute);
+
+
+app.use(notFound);
+app.use(errorHandler);
 
 connectDB().then(() => {
   app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
 });
+
 
 export default app;

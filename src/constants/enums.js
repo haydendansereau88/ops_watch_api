@@ -1,42 +1,35 @@
+export const DEPARTMENTS = {
+  SECURITY: 'security',
+  PAYMENTS: 'payments',
+  INFRASTRUCTURE: 'infrastructure',
+  COMPLIANCE: 'compliance',
+};
+
 export const ROLES = {
   EMPLOYEE: 'employee',
   MANAGER: 'manager',
   ADMIN: 'admin',
 };
 
-export const DEPARTMENTS = {
-  SECURITY: 'security',
-  INFRASTRUCTURE: 'infrastructure',
-  BACKEND: 'backend',
-  FRONTEND: 'frontend',
-  DATA: 'data',
-  DEVOPS: 'devops',
-};
-
-export const SEVERITY = {
-  LOW: 'low',
-  MEDIUM: 'medium',
-  HIGH: 'high',
-  CRITICAL: 'critical',
-};
-
 export const STATUS = {
   OPEN: 'open',
-  IN_PROGRESS: 'in_progress',
+  INVESTIGATING: 'investigating',
+  ESCALATED: 'escalated',
   RESOLVED: 'resolved',
   CLOSED: 'closed',
 };
 
 export const VISIBILITY = {
-  PUBLIC: 'public',
+  INTERNAL: 'internal',
   RESTRICTED: 'restricted',
 };
 
-export const SOURCE_SYSTEM = {
-  MANUAL: 'manual',
-  MONITORING: 'monitoring',
-  ALERT: 'alert',
-  EXTERNAL: 'external',
+export const ALLOWED_TRANSITIONS = {
+  open: ['investigating'],
+  investigating: ['escalated', 'resolved'],
+  escalated: ['investigating', 'resolved'],
+  resolved: ['closed'],
+  closed: [],
 };
 
 export const AFFECTED_SERVICES = [
@@ -50,10 +43,18 @@ export const AFFECTED_SERVICES = [
   'email-service',
 ];
 
-export const ESCALATION_STATUS = {
-  PENDING: 'pending',
-  APPROVED: 'approved',
-  REJECTED: 'rejected',
+export const SEVERITY = {
+  LOW: 'low',
+  MEDIUM: 'medium',
+  HIGH: 'high',
+  CRITICAL: 'critical',
+};
+
+export const SOURCE_SYSTEM = {
+  MANUAL: 'manual',
+  MONITORING: 'monitoring',
+  ALERT: 'alert',
+  EXTERNAL: 'external',
 };
 
 export const TAG_LIMITS = {
@@ -61,9 +62,8 @@ export const TAG_LIMITS = {
   MAX_TAG_LENGTH: 30,
 };
 
-export const ALLOWED_TRANSITIONS = {
-  open: ['in_progress'],
-  in_progress: ['resolved'],
-  resolved: ['closed'],
-  closed: [],
+export const ESCALATION_STATUS = {
+  PENDING: 'pending',
+  APPROVED: 'approved',
+  REJECTED: 'rejected',
 };

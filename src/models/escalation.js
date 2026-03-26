@@ -7,7 +7,7 @@ const escalationSchema = new mongoose.Schema({
     ref: 'Incident', 
     required: true },
 
-  createdBy: { 
+  escalatedBy: { 
     type: mongoose.Schema.Types.ObjectId, 
     ref: 'User', 
     required: true },
@@ -31,7 +31,7 @@ const escalationSchema = new mongoose.Schema({
     enum: Object.values(ESCALATION_STATUS), 
     default: ESCALATION_STATUS.PENDING },
 
-  resolvedBy: { 
+  approvedBy: { 
     type: mongoose.Schema.Types.ObjectId, 
     ref: 'User' },
 

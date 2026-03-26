@@ -9,12 +9,3 @@ export const connectDB = async () => {
     process.exit(1);
   }
 };
-```
-
-**`.env`:**
-```
-PORT=3000
-MONGO_URI=your_mongo_uri_here
-JWT_SECRET=your_secret_here
-JWT_REFRESH_SECRET=your_refresh_secret_here
-NODE_ENV=development

@@ -39,14 +39,15 @@ const userSchema = new mongoose.Schema({
 
   lockUntil: { type: Date },
 
+  lastLoginAt: { type: Date },
+
   refreshTokens: [{ type: String }],
 
 }, { timestamps: true });
 
-userSchema.pre('save', async function (next) {
-  if (!this.isModified('passwordHash')) return next();
+userSchema.pre('save', async function () {
+  if (!this.isModified('passwordHash')) return;
   this.passwordHash = await bcrypt.hash(this.passwordHash, 12);
-  next();
 });
 
 userSchema.methods.comparePassword = async function (password) {
