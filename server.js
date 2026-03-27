@@ -13,6 +13,8 @@ import commentDeleteRoutes from './src/routes/comment.delete.route.js';
 import escalationRoutes from './src/routes/escalation.route.js';
 import escalationActionRoutes from './src/routes/escalation.action.route.js';
 import auditRoutes from './src/routes/audit.route.js';
+import { globalLimiter } from './src/middlewares/rateLimiter.js';
+import sanitize from './src/middlewares/sanitize.js';
 
 
 
@@ -24,6 +26,9 @@ app.use(cors());
 app.use(helmet());
 app.use(morgan('dev'));
 app.use(express.json());
+app.use(globalLimiter);
+app.use(sanitize);
+
 
 
 const PORT = process.env.PORT || 3000;

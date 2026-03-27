@@ -6,7 +6,7 @@ import authorize from '../middlewares/authorize.js';
 const router = Router();
 
 router.use(authMiddleware);
-router.use(authorize('admin'));
+router.use(authorize(['admin']));
 
 router.get('/', getAuditLogs);
 

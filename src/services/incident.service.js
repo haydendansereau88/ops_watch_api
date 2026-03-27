@@ -1,5 +1,6 @@
 import Counter from '../models/Counter.js';
 
+
 export const generateIncidentCode = async (department) => {
   const year = new Date().getFullYear();
   const counter = await Counter.findOneAndUpdate(

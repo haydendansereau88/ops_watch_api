@@ -9,7 +9,6 @@ import Escalation from '../models/escalation.js'
 
 export const createIncident = asyncWrapper(async (req, res) => {
 
-    console.log('createIncident hit');
     const incidentCode = await generateIncidentCode(req.body.department);
     const incident = await Incident.create({
     ...req.body,
@@ -105,7 +104,6 @@ if (req.body.assignedTo) {
 if (incident.status === 'resolved' && req.body.resolutionSummary === '') {
   throw new appError('Cannot clear resolution summary on a resolved incident', 400);
 }
-
 
 
   // Status transition check

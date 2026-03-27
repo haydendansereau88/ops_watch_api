@@ -53,7 +53,7 @@ export const deleteComment = asyncWrapper(async (req, res) => {
   if (!isAdmin) {
     if (!isAuthor) throw new appError('You can only delete your own comments', 403);
     const ageMinutes = (Date.now() - comment.createdAt.getTime()) / 1000 / 60;
-    if (ageMinutes > 15) throw new AppError('You can only delete comments within 15 minutes of posting', 403);
+    if (ageMinutes > 15) throw new appError('You can only delete comments within 15 minutes of posting', 403);
   }
 
   await comment.deleteOne();

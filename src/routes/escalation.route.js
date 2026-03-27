@@ -10,7 +10,7 @@ const router = Router({ mergeParams: true });
 
 router.use(authMiddleware);
 
-router.post('/', authorize('manager', 'admin'), validate(incidentParamSchema, 'params'), validate(createEscalationSchema), createEscalation);
+router.post('/', authorize(['manager', 'admin']), validate(incidentParamSchema, 'params'), validate(createEscalationSchema), createEscalation);
 router.get('/', validate(incidentParamSchema, 'params'), listEscalations);
 
 export default router;

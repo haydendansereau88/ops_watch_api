@@ -14,6 +14,10 @@ export const createEscalation = asyncWrapper(async (req, res) => {
     throw new appError('Target team must be different from the incident department', 400);
   }
 
+  if (req.body.priorityOverride && !['high', 'critical'].includes(incident.severity)) {
+  throw new appError('Priority override is only allowed for high or critical incidents', 400);
+}
+
   const escalation = await Escalation.create({
     incident: req.params.id,
     escalatedBy: req.user._id,
@@ -51,6 +55,11 @@ export const approveEscalation = asyncWrapper(async (req, res) => {
 
   const prev = escalation.toObject();
   escalation.status = 'approved';
+  const incident = await Incident.findById(escalation.incident);
+  if (incident && incident.status === 'investigating') {
+  incident.status = 'escalated';
+  await incident.save();
+}
   escalation.approvedBy = req.user._id;
   escalation.resolvedAt = new Date();
   await escalation.save();

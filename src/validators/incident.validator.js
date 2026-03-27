@@ -48,7 +48,7 @@ export const createIncidentSchema = z.object({
   .max(TAG_LIMITS.MAX_TAGS, `Maximum ${TAG_LIMITS.MAX_TAGS} tags allowed`)
   .refine(val => new Set(val).size === val.length, 'Tags must be unique')
   .optional(),
-})
+}) 
 .refine(data => {
   if (data.severity === 'critical') {
     return data.affectedServices && data.affectedServices.length >= 2;

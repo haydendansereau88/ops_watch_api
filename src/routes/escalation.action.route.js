@@ -8,7 +8,7 @@ import { escalationParamSchema } from '../validators/escalation.validator.js';
 const router = Router();
 
 router.use(authMiddleware);
-router.use(authorize('manager', 'admin'));
+router.use(authorize(['manager', 'admin']));
 
 router.post('/:id/approve', validate(escalationParamSchema, 'params'), approveEscalation);
 router.post('/:id/reject', validate(escalationParamSchema, 'params'), rejectEscalation);

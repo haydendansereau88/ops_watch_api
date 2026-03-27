@@ -1,6 +1,5 @@
 import mongoose from 'mongoose';
 import dotenv from 'dotenv';
-import bcrypt from 'bcryptjs';
 import User from '../src/models/User.js';
 import Incident from '../src/models/Incident.js';
 import Comment from '../src/models/Comment.js';
@@ -23,13 +22,11 @@ const seed = async () => {
   await Counter.deleteMany();
   console.log('Cleared existing data');
 
-  // Create users
-  const passwordHash = await bcrypt.hash('Password123!', 12);
-
+  // Create users — passwordHash field is plain text here, pre-save hook hashes it
   const employee = await User.create({
     fullName: 'Kate Wilson',
     email: 'kate@opswatch.com',
-    passwordHash,
+    passwordHash: 'Password123!',
     role: 'employee',
     department: 'infrastructure',
   });
@@ -37,7 +34,7 @@ const seed = async () => {
   const manager = await User.create({
     fullName: 'Caleb Martinez',
     email: 'caleb@opswatch.com',
-    passwordHash,
+    passwordHash: 'Password123!',
     role: 'manager',
     department: 'security',
   });
@@ -45,7 +42,7 @@ const seed = async () => {
   const admin = await User.create({
     fullName: 'Chloe Thompson',
     email: 'chloe@opswatch.com',
-    passwordHash,
+    passwordHash: 'Password123!',
     role: 'admin',
     department: 'compliance',
   });
