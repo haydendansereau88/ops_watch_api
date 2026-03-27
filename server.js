@@ -8,6 +8,8 @@ import errorHandler from './src/middlewares/errorHandler.js';
 import notFound from './src/middlewares/notFound.js';
 import authRoute from './src/routes/auth.route.js';
 import incidentRoute from './src/routes/incident.route.js';
+import commentRoutes from './src/routes/comment.route.js';
+import commentDeleteRoutes from './src/routes/comment.delete.route.js';
 
 
 
@@ -26,6 +28,8 @@ const PORT = process.env.PORT || 3000;
 
 app.use('/api/v1/auth', authRoute);
 app.use('/api/v1/incidents', incidentRoute);
+app.use('/api/v1/incidents/:id/comments', commentRoutes);
+app.use('/api/v1/comments', commentDeleteRoutes);
 
 
 app.use(notFound);
