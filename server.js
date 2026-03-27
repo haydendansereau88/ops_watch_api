@@ -10,6 +10,9 @@ import authRoute from './src/routes/auth.route.js';
 import incidentRoute from './src/routes/incident.route.js';
 import commentRoutes from './src/routes/comment.route.js';
 import commentDeleteRoutes from './src/routes/comment.delete.route.js';
+import escalationRoutes from './src/routes/escalation.route.js';
+import escalationActionRoutes from './src/routes/escalation.action.route.js';
+import auditRoutes from './src/routes/audit.route.js';
 
 
 
@@ -30,6 +33,9 @@ app.use('/api/v1/auth', authRoute);
 app.use('/api/v1/incidents', incidentRoute);
 app.use('/api/v1/incidents/:id/comments', commentRoutes);
 app.use('/api/v1/comments', commentDeleteRoutes);
+app.use('/api/v1/incidents/:id/escalations', escalationRoutes);
+app.use('/api/v1/escalations', escalationActionRoutes);
+app.use('/api/v1/audit-logs', auditRoutes);
 
 
 app.use(notFound);
