@@ -65,13 +65,13 @@ export const listIncidents = asyncWrapper(async (req, res) => {
     const skip = (page - 1) * limit;
 
     if (search) filter.$text = { $search: search };
-    const query = Incident.find(filter).sort(sortField).skip(skip).limit(limitNum);
+    const query = Incident.find(filter).sort(sortField).skip(skip).limit(limit);
     const [incidents, total] = await Promise.all([query, Incident.countDocuments(filter)]);
 
     res.status(200).json({
         success: true,
         data: incidents,
-        pagination: { page: pageNum, limit: limitNum, total, pages: Math.ceil(total / limitNum) },
+        pagination: { page: page, limit: limit, total, pages: Math.ceil(total / limit) },
   });
 });
 
