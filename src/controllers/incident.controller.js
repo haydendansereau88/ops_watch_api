@@ -52,7 +52,7 @@ export const listIncidents = asyncWrapper(async (req, res) => {
         if (to) filter.createdAt.$lte = new Date(to);
     }
 
-    // Employees can't see restricted incidents unless they reported them
+    
     if (req.user.role === 'employee') {
         filter.$or = [
         { visibility: 'internal' },
@@ -94,7 +94,7 @@ export const updateIncident = asyncWrapper(async (req, res) => {
   if (currentIdx - newIdx > 1) throw new appError('Cannot downgrade severity by more than one level', 400);
 }
 
-// Inactive user assignment check
+
 if (req.body.assignedTo) {
   const assignee = await User.findById(req.body.assignedTo);
   if (!assignee || !assignee.isActive) throw new appError('Cannot assign to inactive or non-existent user', 400);
